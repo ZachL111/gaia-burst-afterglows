@@ -1,0 +1,5 @@
+burst,pass,trigger_ut,ra_deg,dec_deg,position_from,search_radius_arcsec,hours_after_trigger,detector_row,g,g_error
+150323A,1,2015-03-23T02:49:14,128.178458,45.464861,"Palomar 60-inch, GCN 17612",1.6,23.614,1,21.2,0.4
+150323A,2,2015-03-23T02:49:14,128.178458,45.464861,"Palomar 60-inch, GCN 17612",1.6,27.842,6,21.5,0.4
+171123A,1,2017-11-23T14:14:47,186.247042,32.500944,"Tautenburg, GCN 22162",1.4,2.629,2,21.2,0.9
+171123A,2,2017-11-23T14:14:47,186.247042,32.500944,"Tautenburg, GCN 22162",1.4,6.857,7,22.3,0.6

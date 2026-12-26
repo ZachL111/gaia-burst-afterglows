@@ -1,0 +1,98 @@
+Section 2. Gaia's records, the bursts and the forecasts
+  [PASS] on-board clock: 61 pairs on a straight line to 0.015 s
+  [PASS] log positions of 3978 star observations with G = 20 to 21.3: two thirds within 0.09 arcsec
+  [PASS] 444 bursts from 2014-07-30 to 2020-01-09; Gaia passed over 29 within 48 h, 74 times
+  [PASS] of the 29, 3 are treated here, 9 were too faint or uncertain, 17 have no reported optical detection;
+         the log was read at 5
+  [PASS] GRB 171123A: forecast G = 21.2 +- 0.9 and 22.3 +- 0.6, nearest row of the log 27.8 and 27.8 arcsec
+         away; on the first pass the log has 47 of 57 stars with G = 20 to 20.5 and 25 of 43 with G = 20.5 to
+         21
+  [PASS] GRB 150323A: on the detector row of the position the log has 0 of 81 and 0 of 86 stars brighter than
+         G = 19.5, on the others 131 of 132 and 209 of 210
+  [PASS] GRB 141221A, pass 1: published light curve gives G = 19.78 after 1.86 h, forecast 19.78 +- 0.28
+  [PASS] GRB 141221A, pass 2: published light curve gives G = 20.74 after 3.64 h, forecast 20.74 +- 0.35
+  [PASS] GRB 160629A, pass 1: published light curve gives G = 20.28 after 3.42 h, forecast 20.28 +- 0.30
+  [PASS] GRB 190106A, pass 1: published light curve gives G = 20.55 after 30.07 h, forecast 20.56 +- 0.17
+
+Section 3. The observations
+  [PASS] GRB 141221A, pass 1: one row of the log within the search radius, at 198.28662, +8.20518, 0.31 arcsec
+         from the published position
+  [PASS] GRB 141221A, pass 1: middle of the pass 2014-12-21 09:58:51 UT, 1.861 h after the trigger
+  [PASS] GRB 141221A, pass 1: barycentric time 1815.415469, in the light curve 1815.415469
+  [PASS] GRB 141221A, pass 1: 6 readings give 148.9 +- 5.5 e/s, G = 20.19 +- 0.04, chi-square per degree of
+         freedom 0.98
+  [PASS] GRB 141221A, pass 1: light on all nine detectors within 38.9 s, at least 6.2 times the error
+  [PASS] GRB 141221A, pass 1: +0.41 mag from the forecast, 1.5 times the error of the difference
+  [PASS] GRB 141221A, pass 2: one row of the log within the search radius, at 198.28662, +8.20517, 0.32 arcsec
+         from the published position
+  [PASS] GRB 141221A, pass 2: middle of the pass 2014-12-21 11:45:25 UT, 3.638 h after the trigger
+  [PASS] GRB 141221A, pass 2: barycentric time 1815.489483, in the light curve 1815.489483
+  [PASS] GRB 141221A, pass 2: 9 readings give 57.6 +- 4.7 e/s, G = 21.22 +- 0.09, chi-square per degree of
+         freedom 1.32
+  [PASS] GRB 141221A, pass 2: light on all nine detectors within 38.9 s, at least 2.4 times the error
+  [PASS] GRB 141221A, pass 2: +0.48 mag from the forecast, 1.3 times the error of the difference
+  [PASS] GRB 160629A, pass 1: one row of the log within the search radius, at 4.86354, +76.96693, 0.56 arcsec
+         from the published position
+  [PASS] GRB 160629A, pass 1: middle of the pass 2016-06-30 01:44:35 UT, 3.418 h after the trigger
+  [PASS] GRB 160629A, pass 1: barycentric time 2372.071463, in the light curve 2372.071463
+  [PASS] GRB 160629A, pass 1: 9 readings give 129.9 +- 5.7 e/s, G = 20.34 +- 0.05, chi-square per degree of
+         freedom 0.92
+  [PASS] GRB 160629A, pass 1: light on all nine detectors within 38.9 s, at least 4.1 times the error
+  [PASS] GRB 160629A, pass 1: +0.06 mag from the forecast, 0.2 times the error of the difference
+  [PASS] GRB 190106A, pass 1: one row of the log within the search radius, at 29.88000, +23.84548, 0.50 arcsec
+         from the published position
+  [PASS] GRB 190106A, pass 1: middle of the pass 2019-01-07 19:38:42 UT, 30.066 h after the trigger
+  [PASS] GRB 190106A, pass 1: barycentric time 3293.821459, in the light curve 3293.821459
+  [PASS] GRB 190106A, pass 1: 9 readings give 114.3 +- 6.3 e/s, G = 20.48 +- 0.06, chi-square per degree of
+         freedom 1.33
+  [PASS] GRB 190106A, pass 1: light on all nine detectors within 38.9 s, at least 5.0 times the error
+  [PASS] GRB 190106A, pass 1: -0.08 mag from the forecast, 0.4 times the error of the difference
+  [PASS] GRB 141221A, pass 2: BP = 21.38 +- 0.42, RP = 20.11 +- 0.25
+  [PASS] GRB 160629A, pass 1: BP = 20.53 +- 0.30, RP = 19.47 +- 0.16
+  [PASS] GRB 190106A, pass 1: BP = 21.07 +- 0.41, RP = 19.52 +- 0.20
+  [PASS] GRB 141221A, pass 1: detector 6 reads 690 e/s, the others 132 to 171
+  [PASS] GRB 141221A, pass 1: its image is displaced by 0.091 arcsec, the others by at most 0.013; the
+         astrometry of the release does not use it
+  [PASS] readings marked as excluded from the mean: detectors 4 and 7 on pass 1 of GRB 141221A, all 9 on pass
+         2, none of GRB 160629A and GRB 190106A
+  [PASS] GRB 141221A, pass 1: all nine readings give G = 19.96 (released light curve 19.96) with chi-square
+         per degree of freedom 105, without detector 6 G = 20.17
+  [PASS] GRB 141221A, pass 1: at the sixth detector no other row of the log within 5.4 arcsec; a star of
+         magnitude 14.9 in the other field 13 arcsec away at the first, 4.0 on BP and 4.8 on RP
+  [PASS] GRB 141221A, pass 1: BP flux -59 e/s, RP = 18.51, 1.7 mag brighter than G
+  [PASS] GRB 141221A: fainter by 1.03 +- 0.10 mag on the second pass, decay index 1.42 +- 0.13
+  [PASS] GRB 141221A: the two passes are 107 minutes apart, their positions 0.009 arcsec
+  [PASS] GRB 190106A: Zhu et al. (2023) interpolated to the pass give G = 20.34, Gaia 20.48
+  [PASS] 10 of 11 published positions lie 0.10 (ZTF, GRB 190106A) to 0.63 arcsec from Gaia's, one 4.2 arcsec
+  [PASS] GRB 141221A: the catalogue entry lies 1.68 arcsec from the published position, chi-square 3.8 for two
+         degrees of freedom; errors of the three entries 0.40 to 0.91 arcsec
+
+Section 4. Other explanations
+  [PASS] passes over the three positions: 57 + 100 + 54 = 211, of which 4 with an afterglow, 194 others, 13
+         without the stars of the field
+  [PASS] nearest row of the log on the other passes: GRB 141221A 26.9 arcsec on 49, GRB 160629A 5.2 arcsec on
+         94, GRB 190106A 11.4 arcsec on 51
+  [PASS] next passes after the detections: GRB 141221A 31 days, GRB 160629A 31 days, GRB 190106A 33 days after
+         the burst; 7 passes within 60 days
+  [PASS] GRB 160629A: the pass 49 minutes before the burst shows nothing
+  [PASS] nearest catalogue entry of three or more passes: GRB 141221A 36 arcsec, GRB 160629A 24 arcsec, GRB
+         190106A 34 arcsec
+  [PASS] nearest star brighter than G = 15: GRB 141221A 80 arcsec, GRB 160629A 112 arcsec, GRB 190106A 67
+         arcsec
+  [PASS] share of the passes that recorded stars within 0.3 mag of the afterglow: 0.74 (GRB 141221A, pass 1),
+         0.12 (GRB 141221A, pass 2), 0.79 (GRB 160629A, pass 1), 0.69 (GRB 190106A, pass 1)
+  [PASS] 28 rows of the log on the four passes lie more than 5 arcsec from every entry of three or more
+         passes; 4 belong to an entry that the image processing verified, those of the afterglows
+  [PASS] chance that one of the others falls into the search circle, in 100,000: 0.8, 11.7, 2.7, 1.2
+  [PASS] GRB 141221A, pass 1: motion along the scan +0.59 +- 0.49 arcsec/h
+  [PASS] GRB 141221A, pass 2: motion along the scan -1.00 +- 1.13 arcsec/h
+  [PASS] GRB 160629A, pass 1: motion along the scan +0.64 +- 0.75 arcsec/h
+  [PASS] GRB 190106A, pass 1: motion along the scan -0.07 +- 0.74 arcsec/h
+  [PASS] GRB 141221A: the nearest asteroid brighter than V = 22 is 2002 GE39, V = 20.2, at 11.7 arcmin
+  [PASS] GRB 190106A: the nearest asteroid brighter than V = 22 is 2005 EQ295, V = 21.3, at 6.0 arcmin
+  [PASS] asteroids brighter than V = 22 in one square degree: 11, 0 and 23, at most 3.6 in a million per
+         search circle
+  [PASS] along the scan those near GRB 141221A move by 18 arcsec/h or more, 3 of those near GRB 190106A by
+         less than 1.5
+
+65 of 65 checks passed

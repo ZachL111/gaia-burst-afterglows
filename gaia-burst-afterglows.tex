@@ -1,0 +1,532 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Gaia detections of three gamma-ray burst afterglows},
+    pdfsubject={Gamma-ray bursts and optical transients},
+    pdfkeywords={gamma-ray burst, optical afterglow, Gaia DR4, GRB 141221A, GRB 160629A, GRB 190106A}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=10000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\raggedbottom
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+
+\theoremstyle{definition}
+\newtheorem{result}{Result}[section]
+\newcommand{\degr}{^\circ}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Gaia detections of three gamma-ray burst afterglows}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Gaia Detections of Three\\[3pt]
+      Gamma-Ray Burst Afterglows\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+The fourth data release of the Gaia spacecraft, published on 2 December 2026, contains a
+nearly complete log of the on-board detections up to January 2020. We compared Gaia's scans
+with the positions of 444 gamma-ray bursts in the table of NASA's Swift satellite. Gaia
+passed over 29 of them within 48~h. We read the log at the three for which published light
+curves implied a bright enough source, and all three afterglows are in it. Of two less
+certain bursts read later, one is absent, and for the other the log has no data. Gaia
+observed GRB 141221A 1.86~h and 3.64~h after the burst at $G=20.19\pm0.04$ and
+$21.22\pm0.09$, GRB 160629A after 3.42~h at $G=20.34\pm0.05$, and GRB 190106A after 30.07~h
+at $G=20.48\pm0.06$. The sources lie within 0.6~arcsec of the positions used for the search
+and within 0.5~mag of forecasts made beforehand. Our criterion gave no result as first
+written and was changed after the data were seen. On 194 other passes over these positions
+the log contains nothing within 5~arcsec, and no known asteroid brighter than $V=22$ was
+within 6~arcmin. The documentation names burst afterglows among the uses of this log.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The afterglow of a gamma-ray burst fades within hours to days, and most afterglows are
+observed because a satellite has distributed the position of the burst in time. The Gaia
+spacecraft of the European Space Agency \cite{gaia2016} did not react to such messages. It
+scanned the whole sky by a fixed law with two fields of view, which cross a given position
+107 minutes apart and return to it after six hours or after weeks. It could record an
+afterglow only if a scan happened to cross one.
+
+The fourth data release (DR4) of 2 December 2026 \cite{gaiadr4} makes it possible to look
+for such cases. It contains a nearly complete log of the detections confirmed by the
+on-board software between 25 July 2014 and 20 January 2020, and measurements of sources that
+were observed only once or twice.
+
+\begin{result}\label{res:main}
+DR4 contains the afterglows of GRB 141221A, GRB 160629A and GRB 190106A. GRB 141221A was
+observed on two consecutive passes and faded by $1.03\pm0.10$~mag between them.
+Table~\ref{tab:observations} gives the times, positions and fluxes. The sources are entries
+of the all-source tables of DR4, not of its main table \code{gaia\_source}, and nothing
+there identifies them as afterglows.
+\end{result}
+
+\paragraph{Earlier work.} Before the launch of Gaia, Rossi et al.\ \cite{rossi2008} expected
+about 44 afterglows in a survey like Gaia's, Japelj and Gomboc \cite{japelj2011} fewer than
+ten in five years from bursts whose jet points at the Earth and several tens of others, and
+Hudec et al.\ \cite{hudec2013} up to about 100 in all. The documentation of DR4 names the
+optical counterparts of gamma-ray bursts among the uses of the on-board log \cite{gaiadoc}.
+The public alerts of Gaia require that a new source is brighter than $G=19$ and is detected
+in both fields of view \cite{hodgkin2021}, which excludes the sources of this paper. GaiaX,
+a later version, accepts one field of view \cite{biswas2023}. By our own comparison, its
+entry GaiaX23-54463, observed on 28 January 2023 \cite{gaiax}, lies 0.2~arcsec from the fast
+transient AT 2023azs, a probable afterglow for which no burst was reported \cite{at2023azs}.
+The closest search is that of Fazal \cite{fazal2026}, who took eleven brighter transients,
+fading over weeks to months, from the same log. Known bursts have been looked up in images
+of the TESS satellite \cite{roxburgh2024}. The three afterglows of this paper were
+discovered and followed by other telescopes
+\cite{bardho2016,gcn141221A,gcn160629A,gcn190106A,zhu2023}, and that of GRB 190106A had also
+been recorded by chance by the Zwicky Transient Facility \cite{andreoni2020}. We found no
+earlier report of the afterglow of a known burst in Gaia data, but could not search the
+Astrophysics Data System or The Astronomer's Telegram.
+
+\section{Data and method}\label{sec:data}
+
+\subsection{Gaia's records}\label{sec:records}
+
+On each pass a source crosses nine detectors within 39~s, which measure its place and its
+magnitude $G$ in a broad optical band, and then two photometers with prisms, BP for blue and
+RP for red light. The on-board log has one row for each detection, with the time at the
+first of the nine detectors and a position. It includes detections that were later classed
+as spurious or never sent to the ground \cite{gaiadoc}. We extracted the rows around the
+three positions, and from the other tables of DR4 the catalogue entries, the light curves
+with one point per pass, the readings of the single detectors and the scan law, which gives
+the pointing of the spacecraft at each time.
+
+On-board time was converted to barycentric coordinate time (TCB) at the spacecraft by a
+straight line through 61 pairs of both times in the scan law, with residuals of at most
+0.015~s, and from there to universal time (UT). The documentation states a precision of
+0.18~arcsec for the positions of the log. Two thirds of the observations of stars with
+$G=20$ to 21.3 in the three fields lie within 0.09~arcsec of the catalogue position.
+
+\subsection{Bursts examined}\label{sec:bursts}
+
+The Swift table \cite{swifttable} lists 444 bursts between July 2014 and January 2020 with a
+time and a position from the X-ray telescope or the ultraviolet and optical telescope of
+Swift. Some were discovered by other satellites, GRB 160629A by INTEGRAL \cite{gcn160629A}.
+For 29 of the 444 the scan law brings the position within $0.41\degr$ of the centre line of
+a field of view within 48~h of the burst, 74 times in all. This limit is slightly wider than
+the detectors, and some of the outermost passes miss them. Our copy of the scan law lacks 60
+days of 2017. We computed these from the equations of the law \cite{gaia2016}, which add one
+of the 74 passes, that after GRB 170912B. For 17 of the 29 we found no report of an optical
+detection. In nine cases the afterglow was too faint at the time of the pass or its
+brightness too uncertain, for reasons given in \code{data/swift\_bursts.csv}. The other
+three are the bursts of this paper, chosen before the log was read.
+
+After the three afterglows had been found, we also read the log at two of these nine that
+might have been bright enough. The forecasts for them and the changed criterion of
+Section~\ref{sec:forecasts} were fixed before. At GRB 171123A, which was detected once, with
+$R=22.7$ at 14.5~h, we expected $G=21.2\pm0.9$ on the pass at 2.6~h and $22.3\pm0.6$ at
+6.9~h, and the log contains nothing within 27~arcsec on either. Of the isolated stars within
+15~arcmin of the position, the first pass recorded 47 of the 57 with $G=20$ to 20.5 and 25
+of the 43 with $G=20.5$ to 21. An afterglow of magnitude 20 would probably have been
+recorded, while one of magnitude 21 could have been missed. At GRB 150323A there is no
+answer, because on both passes the row of nine detectors that the position crossed recorded
+no star, only artificial detections, most of which serve calibration \cite{gaiadoc}.
+
+\begin{table}[t]
+\centering
+\caption{The four observations. The UT is that of the middle of the passage over the nine detectors,
+at Gaia, about 5~s of light travel from the Earth. The barycentric time is the barycentric Julian date
+in TCB minus 2455197.5. The position is that of the on-board log (ICRS, degrees), good to about
+0.1~arcsec, the offset its distance from the published position used for the search. Magnitudes are in
+the Vega system of the release (zero point 25.6237 in $G$), not corrected for extinction. The motion is that along the scan, without the outlier of Section~\ref{sec:observations}.}
+\label{tab:observations}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{GRB 141221A} & GRB 160629A & GRB 190106A\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(l){5-5}
+Burst (UT)         & \multicolumn{2}{c}{21 Dec 2014, 08:07:10} & 29 Jun 2016, 22:19:30 & 6 Jan 2019, 13:34:44\\
+Observed (UT)      & 21 Dec 2014, 09:58:51 & 21 Dec 2014, 11:45:25 & 30 Jun 2016, 01:44:35 & 7 Jan 2019, 19:38:42\\
+Hours after burst  & 1.861       & 3.638       & 3.418       & 30.066\\
+Barycentric time   & 1815.415469 & 1815.489483 & 2372.071463 & 3293.821459\\
+Right ascension    & 198.28662   & 198.28662   & 4.86354     & 29.88000\\
+Declination        & $+8.20518$  & $+8.20517$  & $+76.96693$ & $+23.84548$\\
+Offset (arcsec)    & 0.31        & 0.32        & 0.56        & 0.50\\
+Detectors used     & 6           & 9           & 9           & 9\\
+Flux in $G$ (e/s)  & $148.9\pm5.5$  & $57.6\pm4.7$   & $129.9\pm5.7$  & $114.3\pm6.3$\\
+$G$                & $20.19\pm0.04$ & $21.22\pm0.09$ & $20.34\pm0.05$ & $20.48\pm0.06$\\
+$G_\mathrm{BP}$    & --             & $21.38\pm0.42$ & $20.53\pm0.30$ & $21.07\pm0.41$\\
+$G_\mathrm{RP}$    & --             & $20.11\pm0.25$ & $19.47\pm0.16$ & $19.52\pm0.20$\\
+Forecast of $G$    & $19.78\pm0.28$ & $20.74\pm0.35$ & $20.28\pm0.30$ & $20.56\pm0.17$\\
+Motion (arcsec/h)  & $+0.59\pm0.49$ & $-1.00\pm1.13$ & $+0.64\pm0.75$ & $-0.07\pm0.74$\\
+\code{transit\_id} & 23145415759631664 & 23149508058337952 & 53926308561313913 & 104895171145126458\\
+\code{source\_id}  & \multicolumn{2}{c}{3730099661156202368} & 540293833434785792 & 104750786312226944\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forecasts and criterion}\label{sec:forecasts}
+
+Before we read the log, we computed the brightness to be expected on each pass from
+magnitudes in the circulars of the General Coordinates Network. For GRB 141221A
+\cite{gcn141221A} the forecast is a power law in time through $R=17.82$ at 0.54~h (TAROT)
+and $i'=20.1$ at 2.61~h (LCOGT), and for GRB 160629A \cite{gcn160629A} through $R=19.44$ at
+1.62~h (BTA) and the limit of 21.4 at 20.8~h (AbAO). For GRB 190106A \cite{gcn190106A} it is
+the mean of a power law fitted to six magnitudes between 23 and 50~h and of $R=20.27$ at
+28.6~h (AbAO), continued with a decay index of 1.3. The file
+\code{data/published\_photometry.csv} names the circular for each value. The magnitudes were
+converted to $G$ with filter curves \cite{svo} and the published colours of the afterglow
+or, for GRB~160629A, an assumed reddened power-law spectrum at its redshift of 3.33.
+
+A detection required one row of the log on the expected pass, within 0.8~arcsec of the
+published position (1.2~arcsec for GRB 160629A, whose position is less precise), with a
+magnitude that differs from the forecast by less than twice its error plus 0.5~mag, and no
+row at the same place on other passes. The criterion also excluded positions with a
+catalogued source. As written it therefore gave no result at any of the three positions,
+because the new catalogue lists the afterglows themselves. After the data had been seen,
+this condition was changed to ignore entries made of fewer than three passes, and all four
+passes meet the changed criterion. The count over all passes since 2014, the comparison with
+asteroids, the limits on motion and the study of the single detectors were added after the
+detections were known.
+
+\section{The observations}\label{sec:observations}
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/afterglows.pdf}
+\caption{(a)--(c) Light curves, with published magnitudes converted to $G$. Arrows mark limits. (d)--(f)
+Distance from the published position to the nearest detection of any kind, for every pass that recorded
+the stars around it. The two observations of GRB 141221A coincide in (d). Gaia data: ESA/Gaia/DPAC,
+CC BY-NC 3.0 IGO.}
+\label{fig:afterglows}
+\end{figure}
+
+On the first passes after the bursts the log has exactly one row within the search radius at
+each position (Table~\ref{tab:observations} and Figure~\ref{fig:afterglows}). The detections
+form three entries of the source tables, one of two passes and two of a single pass. All
+nine detectors recorded light on each pass (Figure~\ref{fig:readings}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/readings.pdf}
+\caption{Readings of the nine detectors on the four passes, against the time from the middle of
+the pass. Dark points are used for the magnitude, open ones are left out because of the marks in the
+release. The orange point is the outlier discussed in the text. The lines show the weighted means.
+Gaia data: ESA/Gaia/DPAC, CC BY-NC 3.0 IGO.}
+\label{fig:readings}
+\end{figure}
+
+For the first pass over GRB 141221A the released light curve gives $G=19.96$, the weighted
+mean of all nine detectors. The sixth read 690 electrons per second and the others 132 to
+171. Its image is displaced by 0.091~arcsec along the scan, those of the others by at most
+0.013~arcsec. The source cannot have done this in the 5~s between two detectors. The release
+marks the reading as an outlier without giving a cause, and its documentation names cosmic
+rays and sources in the other field of view as causes of poor fits \cite{gaiadoc}. Since the
+log has no other row within 5~arcsec at that moment, a cosmic ray is likely, although the
+mark of the release for suspected cosmic rays is not set. Two other readings carry the marks
+for a failed or outlying predicted position and for exclusion from the mean. The other six
+agree with each other, with a chi-square of 0.98 per degree of freedom, and give
+$G=20.19\pm0.04$, which is also the mean magnitude of the source in the release. If only the
+outlier is left out, the result is 20.17. On the second pass all nine carry the two marks.
+They agree with each other, and we use them all, as the light curve of the release does. The
+colours of the first pass are unusable. A star of magnitude 14.9 in the other field of view
+was 4 to 5~arcsec away on the blue and red detectors, the BP flux is negative, and the RP
+magnitude of 18.51 is 1.7~mag brighter than $G$.
+
+Between the two passes GRB 141221A faded by $1.03\pm0.10$~mag, which corresponds to a decay
+index of $1.4\pm0.1$. Bardho et al.\ \cite{bardho2016} found late indices of $1.3\pm0.3$ in
+$V$, $1.6\pm0.4$ in $I$ and $1.4\pm0.2$ in X-rays, with errors meant to hold in nine of ten
+cases. Between 0.7 and 23~h the published light curve has a single optical detection, at
+2.61~h, to which Gaia adds two.
+
+The magnitudes differ from the forecasts by $+0.41$, $+0.48$, $+0.06$ and $-0.08$~mag. GRB
+141221A was fainter than forecast on both passes, by 1.5 and 1.3 times the error of the
+difference. That forecast rests on a magnitude with an uncertainty of 0.3~mag. For GRB
+190106A the magnitudes $R=19.77$ at 23.6~h and $R=20.70$ at 46.1~h, published later by Zhu
+et al.\ \cite{zhu2023}, give $G=20.34$ at the time of the pass, about 0.1~mag brighter than
+Gaia's value.
+
+Of eleven positions measured by other telescopes, ten lie 0.10 to 0.63~arcsec from Gaia's.
+Closest is that of the Zwicky Transient Facility for GRB 190106A \cite{andreoni2020}, while
+the eleventh, for the same burst, has an error of 2~arcsec and lies 4.2~arcsec away. For GRB
+160629A and GRB 190106A the offsets of 0.56 and 0.50~arcsec slightly exceed the errors of
+the positions used for the search, 0.5 and 0.42~arcsec. The source tables give these three
+positions less precisely than the log, with errors of 0.4 to 0.9~arcsec, since one or two
+scans fix a position well in one direction only. There GRB 141221A lies 1.7~arcsec from the
+published position, which its errors allow.
+
+\section{Other explanations}\label{sec:other}
+
+\paragraph{Steady sources.} A star or a galaxy would appear again on other passes. The log
+has rows around the three positions on 57, 100 and 54 passes between 2014 and 2020. On 13 of
+these 211 passes the log lacks more than two fifths of the stars brighter than $G=19.7$
+within 100~arcsec, and we do not count them. On the 194 remaining passes without an
+afterglow the nearest detection is 5.2~arcsec away or more. The next passes came 31 to 33
+days after the bursts, and one took place 49 minutes before GRB 160629A. Where the log was
+read in fields 9.6~arcmin wide, the share of the passes that record stars within 0.3~mag of
+the afterglows is 0.69 to 0.79, and 0.12 at the brightness of the second pass over GRB
+141221A. A steady source would therefore have appeared on most of the other passes. The
+nearest catalogue entry of three or more passes is 24~arcsec away.
+
+\paragraph{False detections.} The log contains detections caused by particles and by the
+light of bright stars. A particle affects one detector, but on each of the four passes the
+light was measured on nine in a row. No star brighter than $G=15$ lies within 1~arcmin of
+the positions. The star in the other field on the first pass over GRB 141221A was 13~arcsec
+away at the detection and absent on the second pass, which shows the source at the same
+place. On the four passes, in fields 9.6~arcmin wide, 28 rows of the log lie more than
+5~arcsec from every catalogue entry of three or more passes. Four of them are the rows of
+Table~\ref{tab:observations}, which belong to entries of one or two passes that the image
+processing of the release verified, that of GRB 141221A on one of its two passes. The other
+24 belong to no verified entry, and 19 of them lie on the second pass over GRB 141221A. The
+chance that one of these falls into the search circle is at most 12 in 100,000 per pass.
+
+\paragraph{Asteroids.} The services of the Jet Propulsion Laboratory (JPL) \cite{jplsbident}
+and SkyBoT \cite{skybot} list no asteroid brighter than $V=22$ within 6~arcmin of the
+positions, as seen from Gaia. The nearest down to this limit are 2002 GE39 ($V=20.2$),
+11.7~arcmin from GRB 141221A, and 2005 EQ295 ($V=21.3$), 6.0~arcmin from GRB 190106A. The
+fainter 2025 OD93 ($V=23.1$) was 0.9~arcmin from GRB 190106A. In one square degree around
+each position JPL lists at most 23 asteroids down to $V=22$, and at this density the chance
+that one lies in the search circle is at most 4 in a million. The source at GRB 141221A was
+at the same place on both passes, 107 minutes apart, to within 0.05~arcsec, the step of the
+log in right ascension, while the asteroids listed near it move by 18~arcsec/h or more.
+Apart from the outlier, the nine detectors show no motion along the scan at a level of about
+1~arcsec/h on any pass (Table~\ref{tab:observations}). For GRB 190106A this alone does not
+exclude an asteroid, since three of the 23 near it move by less than 1.5~arcsec/h in that
+direction.
+
+\section{Limitations}\label{sec:limits}
+
+Only GRB 141221A was seen to fade by Gaia itself. The other two detections rest on one pass
+each, and their identification on the agreement of position, time and brightness with the
+known afterglows. Without the known time of the burst, the position alone would not single
+out these two. An asteroid that passed one of these positions at the time given in
+Table~\ref{tab:observations}, or an image of the same hour that shows nothing at magnitude
+21, would refute the identification.
+
+We examined only bursts of the Swift table and passes within 48~h, and read the log at five
+of the 29 positions. Gaia may have recorded more afterglows.
+
+The errors of the magnitudes follow from the scatter of the readings and agree with those of
+the release. Its list of known issues recommends an additional calibration term for the
+errors of single passes \cite{gaiaissues}, which is not included here.
+
+\section{Data and verification}\label{sec:verification}
+
+The program \code{verify.py} recomputes the numbers in this paper from the files in
+\code{data/} and compares them with the printed values. The conversion of published
+magnitudes to $G$, the forecasts for the two bursts read later and the selection of passes
+from the scan law are included as tables, not repeated. The expected output is in
+\code{verification.txt}, and all files are at
+\href{https://github.com/ZachL111/gaia-burst-afterglows}{\mbox{github.com/ZachL111/gaia-burst-afterglows}}.
+
+\paragraph{Data and acknowledgements.} This work has made use of data from the European
+Space Agency (ESA) mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the
+Gaia Data Processing and Analysis Consortium (DPAC,
+\url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been
+provided by national institutions, in particular the institutions participating in the Gaia
+Multilateral Agreement. This research has made use of the SVO Filter Profile Service
+``Carlos Rodrigo'', funded by MCIN/AEI/10.13039/501100011033/ through grant
+PID2023-146210NB-I00. This research has made use of LTE SkyBoT VO tool. The position of Gaia
+relative to the Earth is from JPL's Horizons system \cite{horizons}, the burst table from
+NASA's Goddard Space Flight Center, and the circulars are from NASA's General Coordinates
+Network. Sources, terms and details are in \code{data/README.md}.
+
+\section*{AI assistance and verification}
+
+This is an unrefereed preprint and has not undergone human peer review. Zachary J.\ Lewis is
+the sole author. The author credits Claude Opus 5.6 and Claude Fable 5.2 (Anthropic) as AI
+research assistants. AI tools helped find the detections, write the analysis code and
+prepare the manuscript. The checks in \code{verify.py} cover the arithmetic and the stated
+comparisons, not the correctness of the source data.
+
+{\small
+\begin{thebibliography}{99}
+\bibitem{andreoni2020}
+I.~Andreoni et al.,
+\emph{Constraining the Kilonova Rate with Zwicky Transient Facility Searches Independent of Gravitational Wave and Short Gamma-Ray Burst Triggers},
+Astrophys.\ J.\ \textbf{904} (2020), 155.
+\href{https://doi.org/10.3847/1538-4357/abbf4c}{doi:10.3847/1538-4357/abbf4c}.
+
+\bibitem{at2023azs}
+I.~Andreoni et al.,
+\emph{ZTF23aabmzlp/AT2023azs: Zwicky Transient Facility discovery of a fast optical transient},
+Transient Name Server, \href{https://www.wis-tns.org/astronotes/astronote/2023-21}{AstroNote 2023-21},
+GCN Circular \href{https://gcn.nasa.gov/circulars/33229}{33229}, and
+D.~A. Perley, GCN Circular \href{https://gcn.nasa.gov/circulars/33253}{33253} (2023).
+
+\bibitem{bardho2016}
+O.~Bardho et al.,
+\emph{GRB 141221A: gone is the wind},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{459} (2016), 508--516.
+\href{https://doi.org/10.1093/mnras/stw537}{doi:10.1093/mnras/stw537}.
+
+\bibitem{skybot}
+J.~Berthier et al.,
+\emph{SkyBoT, a new VO service to identify Solar System objects},
+in \emph{Astron.\ Data Anal.\ Softw.\ Syst.\ XV}, ASP Conf.\ Ser.\ \textbf{351} (2006), 367.
+\href{https://ssp.imcce.fr/webservices/skybot/}{ssp.imcce.fr/webservices/skybot}.
+
+\bibitem{biswas2023}
+S.~Biswas et al.,
+\emph{Preparing for Gaia searches for optical counterparts of gravitational wave events during O4},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{525} (2023), 4065--4078.
+\href{https://doi.org/10.1093/mnras/stad2547}{doi:10.1093/mnras/stad2547}.
+
+\bibitem{gaiaissues} European Space Agency,
+\emph{Gaia DR4 known issues}.
+\href{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}{cosmos.esa.int/web/gaia/dr4-known-issues}, read 24 December 2026.
+
+\bibitem{gaiadoc} European Space Agency and Gaia Data Processing and Analysis Consortium,
+\emph{Gaia Data Release 4 Documentation}, release 1.0 (2026), sections 4.5.3, 25.2.1, 25.5.5 and 25.12.2.
+\href{https://gea.esac.esa.int/archive/documentation/GDR4/}{gea.esac.esa.int/\allowbreak archive/\allowbreak documentation/\allowbreak GDR4}.
+
+\bibitem{fazal2026}
+A.~A. Fazal,
+\emph{AT 2015gb: an archival Gaia DR4 transient with a long-lived mid-infrared excess, and ten further archival transients from Gaia DR4},
+Transient Name Server, \href{https://www.wis-tns.org/astronotes/astronote/2026-374}{AstroNote 2026-374} (2026).
+
+\bibitem{gaia2016}
+Gaia Collaboration, T.~Prusti et al.,
+\emph{The Gaia mission},
+Astron.\ Astrophys.\ \textbf{595} (2016), A1.
+\href{https://doi.org/10.1051/0004-6361/201629272}{doi:10.1051/0004-6361/201629272}.
+
+\bibitem{gaiadr4}
+Gaia Collaboration, A.~G.~A. Brown et al.,
+\emph{Gaia Data Release 4. Content and Properties},
+\href{https://arxiv.org/abs/2612.06191}{arXiv:2612.06191} (2026).
+Data set: ESA, version 1.0 (2026), \href{https://doi.org/10.57780/esa-da4c46f}{doi:10.57780/esa-da4c46f}.
+
+\bibitem{gaiax}
+Gaia Science Alerts,
+\emph{GaiaX}, alert GaiaX23-54463.
+\href{https://gsaweb.ast.cam.ac.uk/alerts/gaiax/}{gsaweb.ast.cam.ac.uk/alerts/gaiax}; table 6272 in the
+\href{https://web.archive.org/web/20230712052916/https://gsaweb.ast.cam.ac.uk/alerts/gaiax/gaiax_6272.csv}{Internet Archive copy of 12 July 2023}.
+
+\bibitem{gcn141221A}
+GCN Circulars on GRB 141221A (December 2014):
+E.~Sonbas et al., \href{https://gcn.nasa.gov/circulars/17206}{17206};
+C.~Guidorzi et al., \href{https://gcn.nasa.gov/circulars/17209}{17209};
+T.~Schweyer et al., \href{https://gcn.nasa.gov/circulars/17212}{17212};
+F.~E. Marshall and E.~Sonbas, \href{https://gcn.nasa.gov/circulars/17219}{17219};
+Y.~Ono et al., \href{https://gcn.nasa.gov/circulars/17222}{17222};
+A.~Klotz et al., \href{https://gcn.nasa.gov/circulars/17227}{17227};
+D.~A. Perley et al., \href{https://gcn.nasa.gov/circulars/17228}{17228}.
+
+\bibitem{gcn160629A}
+GCN Circulars on GRB 160629A (June and July 2016):
+D.~Gotz et al., \href{https://gcn.nasa.gov/circulars/19621}{19621};
+A.~Klotz et al., \href{https://gcn.nasa.gov/circulars/19622}{19622};
+V.~Sokolov et al., \href{https://gcn.nasa.gov/circulars/19623}{19623};
+A.~J. Castro-Tirado et al., \href{https://gcn.nasa.gov/circulars/19632}{19632};
+R.~Rebolo et al., \href{https://gcn.nasa.gov/circulars/19638}{19638};
+B.~G. Balzer and C.~B. Markwardt, \href{https://gcn.nasa.gov/circulars/19643}{19643};
+E.~Mazaeva et al., \href{https://gcn.nasa.gov/circulars/19646}{19646} and
+\href{https://gcn.nasa.gov/circulars/19670}{19670}.
+
+\bibitem{gcn190106A}
+GCN Circulars on GRB 190106A (January 2019):
+E.~Sonbas et al., \href{https://gcn.nasa.gov/circulars/23615}{23615};
+V.~Lipunov et al., \href{https://gcn.nasa.gov/circulars/23616}{23616};
+U.~Quadri et al., \href{https://gcn.nasa.gov/circulars/23624}{23624};
+N.~P.~M. Kuin and E.~Sonbas, \href{https://gcn.nasa.gov/circulars/23626}{23626};
+P.~Schady et al., \href{https://gcn.nasa.gov/circulars/23632}{23632};
+S.~K. Chakrabarti et al., \href{https://gcn.nasa.gov/circulars/23635}{23635};
+Z.~P. Zhu et al., \href{https://gcn.nasa.gov/circulars/23636}{23636};
+I.~Reva et al., \href{https://gcn.nasa.gov/circulars/23638}{23638};
+L.~Izzo et al., \href{https://gcn.nasa.gov/circulars/23660}{23660};
+S.~Belkin et al., \href{https://gcn.nasa.gov/circulars/23661}{23661};
+J.~Mao et al., \href{https://gcn.nasa.gov/circulars/23668}{23668};
+S.~Dichiara et al., \href{https://gcn.nasa.gov/circulars/23744}{23744}.
+
+\bibitem{horizons}
+J.~D. Giorgini and JPL Solar System Dynamics Group,
+\emph{NASA/JPL Horizons On-Line Ephemeris System},
+\href{https://ssd.jpl.nasa.gov/horizons/}{ssd.jpl.nasa.gov/horizons}, data retrieved 24 December 2026.
+
+\bibitem{hodgkin2021}
+S.~T. Hodgkin et al.,
+\emph{Gaia Early Data Release 3: Gaia photometric science alerts},
+Astron.\ Astrophys.\ \textbf{652} (2021), A76.
+\href{https://doi.org/10.1051/0004-6361/202140735}{doi:10.1051/0004-6361/202140735}.
+
+\bibitem{hudec2013}
+R.~Hudec, V.~\v{S}imon, and L.~Hudec,
+\emph{GRB Investigations by ESA Gaia and LOFT},
+Acta Polytech.\ \textbf{53} (2013), supplement, 799--802.
+\href{https://doi.org/10.14311/AP.2013.53.0799}{doi:10.14311/AP.2013.53.0799}.
+
+\bibitem{japelj2011}
+J.~Japelj and A.~Gomboc,
+\emph{Detectability of GRB Optical Afterglows with Gaia Satellite},
+Publ.\ Astron.\ Soc.\ Pac.\ \textbf{123} (2011), 1034--1043.
+\href{https://doi.org/10.1086/661979}{doi:10.1086/661979}.
+
+\bibitem{jplsbident} Jet Propulsion Laboratory, \emph{Small-Body Identification Tool}.
+\href{https://ssd.jpl.nasa.gov/tools/sb_ident.html}{ssd.jpl.nasa.gov/tools/sb\_ident.html}, read 24 December 2026.
+
+\bibitem{swifttable}
+NASA, \emph{Swift GRBs}, table of bursts.
+\href{https://swift.gsfc.nasa.gov/archive/grb_table/}{swift.gsfc.nasa.gov/archive/grb\_table}, read 24 December 2026.
+
+\bibitem{svo}
+C.~Rodrigo et al.,
+\emph{Photometric segregation of dwarf and giant FGK stars using the SVO Filter Profile Service and photometric tools},
+Astron.\ Astrophys.\ \textbf{689} (2024), A93.
+\href{https://doi.org/10.1051/0004-6361/202449998}{doi:10.1051/0004-6361/202449998}.
+C.~Rodrigo, E.~Solano, and A.~Bayo,
+\emph{SVO Filter Profile Service Version 1.0}, IVOA Working Draft (2012).
+\href{https://doi.org/10.5479/ADS/bib/2012ivoa.rept.1015R}{doi:10.5479/ADS/bib/2012ivoa.rept.1015R}.
+
+\bibitem{rossi2008}
+E.~M. Rossi, R.~Perna, and F.~Daigne,
+\emph{`Orphan' afterglows in the Universal structured jet model for $\gamma$-ray bursts},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{390} (2008), 675--682.
+\href{https://doi.org/10.1111/j.1365-2966.2008.13736.x}{doi:10.1111/j.1365-2966.2008.13736.x}.
+
+\bibitem{roxburgh2024}
+H.~Roxburgh et al.,
+\emph{A Comprehensive Investigation of Gamma-Ray Burst Afterglows Detected by TESS},
+Astrophys.\ J.\ \textbf{963} (2024), 89.
+\href{https://doi.org/10.3847/1538-4357/ad1b59}{doi:10.3847/1538-4357/ad1b59}.
+
+\bibitem{zhu2023}
+Z.-P. Zhu et al.,
+\emph{Photometric and Spectroscopic Observations of GRB 190106A: Emission from Reverse and Forward Shocks with Late-time Energy Injection},
+Astrophys.\ J.\ \textbf{948} (2023), 30.
+\href{https://doi.org/10.3847/1538-4357/acbd96}{doi:10.3847/1538-4357/acbd96}.
+
+\end{thebibliography}
+}
+
+\end{document}

@@ -1,0 +1,12 @@
+burst,telescope,source,ra_deg,dec_deg,error_arcsec
+141221A,GROND,GCN 17212,198.286667,8.20525,0.2 in each coordinate
+141221A,Swift/UVOT,GCN 17219,198.28672,8.20522,0.43 (radius that holds in nine of ten cases)
+160629A,BTA,GCN 19623,4.862917,76.966861,0.5
+160629A,MASTER,GCN 19638,4.863375,76.966944,1.4 in right ascension and 0.2 in declination
+160629A,TAROT,GCN 19622,4.86425,76.966861,2
+190106A,Swift/UVOT,GCN 23626,29.87985,23.84552,0.42 (radius that holds in nine of ten cases)
+190106A,Swift/UVOT,GCN 23615,29.87993,23.84555,0.61 (radius that holds in nine of ten cases)
+190106A,MASTER,GCN 23616,29.88,23.845567,not stated
+190106A,ICSP,GCN 23635,29.879875,23.845539,0.46
+190106A,ZTF,"Andreoni et al. (2020), Table 1",29.88002,23.84546,not stated
+190106A,Bassano Bresciano,GCN 23624,29.88125,23.84575,2
